@@ -13,24 +13,22 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="shortcut icon" href="images/biblia_colorida.png" type="image/x-icon">
 </head>
-<body>
+<body> 
   <header class="app-header">
-    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Abrir configurações de acessibilidade" aria-expanded="false" aria-controls="accessibility-panel">☰</button>
-    <a class="brand" href="#" aria-label="Quiz Bíblico - início">
-      <img src="images/biblia_colorida.png" alt="" class="brand-logo">
-      <span>Quiz Bíblico</span>
-    </a>
-    <button id="fullscreen-button" class="icon-button fullscreen-button" type="button" aria-label="Ativar tela cheia" title="Tela cheia">⛶</button>
+    <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Abrir configurações de acessibilidade" data-tooltip="Configurações" aria-expanded="false" aria-controls="accessibility-panel">&#9776;</button>
+    <button id="fullscreen-button" class="icon-button fullscreen-button" type="button" aria-label="Ativar tela cheia" data-tooltip="Expandir">⛶</button>
+
   </header>
 
   <div id="panel-backdrop" class="panel-backdrop"></div>
   <aside id="accessibility-panel" class="accessibility-panel" aria-label="Configurações de acessibilidade" aria-hidden="true">
     <div class="panel-heading">
       <div class="panel-brand">
-        <img src="images/biblia_colorida.png" alt="" class="panel-logo">
+        <img src="images/logo-ICEA.png" alt="" class="panel-logo">
         <div><strong>Quiz Bíblico</strong><span>Preferências de acessibilidade</span></div>
       </div>
-      <button id="panel-close" class="icon-button" type="button" aria-label="Fechar configurações">×</button>
+      <button id="panel-close" class="icon-button" type="button" aria-label="Fechar configurações" data-tooltip="Fechar" data-tooltip-placement="left">X</button>
+
     </div>
     <div class="accessibility-options">
       <h2>Acessibilidade</h2>
@@ -53,11 +51,14 @@
       <button id="reset-accessibility" class="reset-button" type="button">Restaurar configurações</button>
       <p class="accessibility-note">As preferências ficam salvas neste dispositivo.</p>
     </div>
+    <footer class="panel-footer">
+      Desenvolvido por <a href="https://igrejaicea.com.br" target="_blank" rel="noopener noreferrer">ICEA</a> e por <a href="https://github.com/Guilh3rme2007" target="_blank" rel="noopener noreferrer">Guilherme Araújo</a>
+    </footer>
   </aside>
 
   <main class="app-container">
     <section id="home-screen" class="screen home-screen">
-      <img class="logo" src="images/biblia_colorida.png" alt="Bíblia">
+      <img class="logo" src="images/biblia_colorida.png" alt="ICEA">
       <p class="eyebrow">APRENDA • RELEMBRE • COMPARTILHE</p>
       <h1>Quiz Bíblico</h1>
       <p class="intro">Escolha como deseja testar seus conhecimentos bíblicos.</p>

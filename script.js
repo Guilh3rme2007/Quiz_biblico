@@ -1412,6 +1412,42 @@ txAnswersInput.addEventListener("keydown", event => {
   if (event.key === "Enter" && !textSubmitButton.disabled) submitTextAnswer();
 });
 
+const mobileViewportQuery = window.matchMedia("(max-width: 600px)");
+const visualViewport = window.visualViewport;
+let inputBlurTimeout;
+
+function updateMobileKeyboardLayout() {
+  if (!mobileViewportQuery.matches || document.activeElement !== txAnswersInput) {
+    document.body.classList.remove("keyboard-open");
+    return;
+  }
+
+  document.body.classList.add("keyboard-open");
+  if (visualViewport) {
+    const keyboardHeight = Math.max(0, window.innerHeight - visualViewport.height - visualViewport.offsetTop);
+    document.documentElement.style.setProperty("--keyboard-height", `${keyboardHeight}px`);
+  }
+}
+
+txAnswersInput.addEventListener("focus", () => {
+  window.clearTimeout(inputBlurTimeout);
+  updateMobileKeyboardLayout();
+  window.setTimeout(() => {
+    if (document.activeElement === txAnswersInput && mobileViewportQuery.matches) {
+      txAnswersInput.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  }, 250);
+});
+txAnswersInput.addEventListener("blur", () => {
+  inputBlurTimeout = window.setTimeout(updateMobileKeyboardLayout, 300);
+});
+window.addEventListener("resize", updateMobileKeyboardLayout);
+mobileViewportQuery.addEventListener("change", updateMobileKeyboardLayout);
+if (visualViewport) {
+  visualViewport.addEventListener("resize", updateMobileKeyboardLayout);
+  visualViewport.addEventListener("scroll", updateMobileKeyboardLayout);
+}
+
 function startQuiz(mode) {
   activeMode = MODES[mode];
   if (!activeMode) return;
@@ -1675,7 +1711,7 @@ function returnToMenu() {
     const isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     fullscreenButton.textContent = isFullscreen ? '⤢' : '⛶';
     fullscreenButton.setAttribute('aria-label', isFullscreen ? 'Sair da tela cheia' : 'Ativar tela cheia');
-    fullscreenButton.title = isFullscreen ? 'Sair da tela cheia' : 'Tela cheia';
+    fullscreenButton.dataset.tooltip = isFullscreen ? 'Sair da tela cheia' : 'Expandir';
   }
 
   fullscreenButton.addEventListener('click', toggleFullscreen);
