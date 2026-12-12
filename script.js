@@ -1711,7 +1711,6 @@ function returnToMenu() {
     const isFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
     fullscreenButton.textContent = isFullscreen ? '⤢' : '⛶';
     fullscreenButton.setAttribute('aria-label', isFullscreen ? 'Sair da tela cheia' : 'Ativar tela cheia');
-    fullscreenButton.dataset.tooltip = isFullscreen ? 'Sair da tela cheia' : 'Expandir';
   }
 
   fullscreenButton.addEventListener('click', toggleFullscreen);

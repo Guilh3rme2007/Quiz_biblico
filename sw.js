@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quiz-biblico-v1';
+const CACHE_NAME = 'quiz-biblico-v2';
 const APP_FILES = [
   './', './index.html', './styles.css', './script.js', './manifest.webmanifest',
   './images/biblia_colorida.png', './images/biblia.png', './images/qrcode_pagina.jpg'
